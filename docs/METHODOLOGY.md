@@ -1,0 +1,7 @@
+# Methodology, originality and overlap
+
+Independent contracts are specified before comparing actual reader output. The full matrix covers two English and two original multilingual scenarios × two account paths × four protocol families × two response modes.64 baseline cells become256 with three controlled variants. Two variants reproduce already-fixed behavior; cached-input omission is a deliberate regression probe. Twenty semantic repetitions compare result meaning, not nondeterministic SDK IDs or capture timing.
+
+AXIS contributes a traceable investigation surface over that evidence: actual event/field/check topology, native expectations, baseline correspondence and clearly separated security observations. It does not claim to invent the adapters, SDKs, existing authorization controls, or broad protocol coverage already present in upstream suites. The narrow four-case cached-input SDK assertion was the least duplicative prepared candidate at the checked pin. Prepared patch status is explicit; no upstream acceptance or exclusive current-main novelty is claimed.
+
+Fresh release checks repeat actual SDK execution, all three local MCP cases and the focused control/omission/restoration test in disposable copies. Original evidence remains unchanged. Recorded elapsed time is not a provider benchmark. Ambient motion is not event timing, causality, live inference or production traffic. Independent human security certification and universal device performance are not claimed.

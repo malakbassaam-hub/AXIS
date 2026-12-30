@@ -1,0 +1,57 @@
+{
+  "release": "1.0.0",
+  "date": "2026-12-30",
+  "app": {
+    "lockedCleanInstall": "PASS",
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "unitModelImportTests": 24,
+    "browserCases": {
+      "Chromium": 24,
+      "MicrosoftEdge": 24
+    },
+    "browserSkipped": 0,
+    "browserFlaky": 0,
+    "auditReportedVulnerabilities": 0
+  },
+  "SDK": {
+    "status": "PASS",
+    "freshRecordedCells": 256,
+    "baselinePass": 64,
+    "controlledVariants": 3,
+    "detectedCellsPerVariant": 8,
+    "semanticRepetitions": 20,
+    "localMCPBoundaryCases": 3,
+    "bundledSemanticRecordsMatch": true,
+    "sourcePin": "65df0176f60e09d4308b48af9b7fcd2209c48508",
+    "note": "Fresh test results saved separately; bundled historical timestamps/events never relabelled. SDKs/adapters and local MCP real, provider responses scripted, no live inference."
+  },
+  "focusedRegression": {
+    "status": "PASS",
+    "sourcePin": "e87f5953b39f130eb02971cff33c6d9eaf55f22d",
+    "control": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0
+    },
+    "deliberateOmission": {
+      "tests": 4,
+      "pass": 0,
+      "fail": 4,
+      "skipped": 0
+    },
+    "restored": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "New disposable source copy; no mutation of original verified trees or production source."
+  },
+  "limits": [
+    "Both locally tested browser products use Chromium. Firefox interaction suite remains unverified.",
+    "SDK execution uses scripted providers; browser uses recorded artifact only.",
+    "No current production defect, newly discovered vulnerability or accepted upstream contribution is claimed."
+  ]
+}

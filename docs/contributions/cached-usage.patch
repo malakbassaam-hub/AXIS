@@ -1,0 +1,62 @@
+diff --git a/packages/core/src/wireProtocols/sdkCachedUsage.test.ts b/packages/core/src/wireProtocols/sdkCachedUsage.test.ts
+new file mode 100644
+index 0000000..b33e2b8
+--- /dev/null
++++ b/packages/core/src/wireProtocols/sdkCachedUsage.test.ts
+@@ -0,0 +1,56 @@
++// Cached input is counted separately by the Anthropic SDK, through a wallet or an actual web-session parser,
++// streamed or whole. Provider HTTP responses and wallet answers are synthetic; no live account is called.
++
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import Anthropic from '@anthropic-ai/sdk';
++import { webSession } from '../webAccounts/openAiCompatibleSession.ts';
++import { scriptedWallet, textReply } from './scriptedWallet.testing.ts';
++import { createWalletFetch } from './walletFetch.ts';
++
++const TEXT = 'Read Piranesi.';
++const QUESTION = [{ role: 'user' as const, content: 'Suggest a calm book.' }];
++
++function walletFetch(): typeof globalThis.fetch {
++  // The existing helper supplies 12 inclusive input tokens, 5 output tokens and 2 cached input tokens.
++  return scriptedWallet(textReply(TEXT)).fetch;
++}
++
++function webAccountFetch(): typeof globalThis.fetch {
++  const session = webSession({
++    providerId: 'openrouter', providerName: 'Synthetic account', model: 'fixture-model',
++    endpoint: 'https://provider.test/v1/chat/completions',
++    credential: async () => ({ account: 'openrouter', key: 'synthetic-not-a-credential' }),
++    renew: async () => null,
++    onRefused: () => undefined,
++    fetch: async () => {
++      const chunks = [
++        { choices: [{ delta: { content: TEXT }, finish_reason: 'stop' }] },
++        { choices: [], usage: {
++          prompt_tokens: 12, completion_tokens: 5, prompt_tokens_details: { cached_tokens: 2 },
++        } },
++      ];
++      const body = chunks.map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`).join('') + 'data: [DONE]\n\n';
++      return new Response(body, { headers: { 'content-type': 'text/event-stream' } });
++    },
++  });
++  return createWalletFetch(async () => ({ status: 'connected', providerName: 'Synthetic account', session }));
++}
++
++const PATHS = { wallet: walletFetch, 'web-account': webAccountFetch };
++
++for (const [path, fetch] of Object.entries(PATHS)) {
++  for (const mode of ['whole', 'stream']) {
++    test(`the Anthropic SDK counts cached input separately through ${path}, ${mode}`, async () => {
++      const client = new Anthropic({ apiKey: 'aiwallet', fetch: fetch(), maxRetries: 0 });
++      const request = { model: 'x', max_tokens: 64, messages: QUESTION };
++      const message = mode === 'whole'
++        ? await client.messages.create(request)
++        : await client.messages.stream(request).finalMessage();
++      assert.deepEqual(message.content, [{ type: 'text', text: 'Read Piranesi.' }]);
++      assert.equal(message.stop_reason, 'end_turn');
++      // Anthropic's input_tokens excludes the two cache reads: 12 inclusive input tokens are 10 + 2 here.
++      assert.deepEqual(message.usage, { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 2 });
++    });
++  }
++}

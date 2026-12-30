@@ -1,0 +1,9 @@
+# Architecture
+
+The static TypeScript/Vite application loads a bounded recorded artifact, validates it and derives scenario/path/mode/implementation/protocol views. It contains no runtime AI SDK, backend function, account authentication or provider credential. Vendor SDK execution is a separate test-harness phase.
+
+`main.ts` owns selection, playback, loading/retry, safe import/restore and export. `evidenceProfile.ts` selects complete English versus original multilingual records without translation. `validation.ts` bounds schema/categories/payload depth/work. `panels.ts`, `inspection.ts` and `integrityReport.ts` expose actual values as escaped text with pinned source references. `continuumModel.ts` resolves event categories/baseline correspondence. `nexusModel.ts` derives typed semantic nodes/edges. `scene.ts` batches/instances geometry; `nexusMotion.ts` schedules only illustrative native lighting along actual links. Opening geometry remains the approved illustrative introduction.
+
+Native text/tool/finish/usage contracts preserve protocol differences. Chat/Responses/Gemini inclusive input12 with cache2 is distinct from Anthropic input10 plus2 cache reads. Missing counts are unknown rather than measured zeros. Three separate local MCP tests observe authorization, actual handler invocation and cancellation; the adapter matrix alone does not establish tool execution.
+
+The public build serves local JS/CSS/fonts/evidence only. Source maps expose public source, not secrets. Production headers restrict scripts/styles/connections to self, deny framing and disable unused sensitive browser permissions. The public demo needs no credentials or external privileged operations. The portfolio embeds only the approved YouTube film after an explicit user selection; native portfolio Nexus modules are unchanged copies of the real renderer.
