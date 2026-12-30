@@ -43,3 +43,17 @@ test('observed security counts stay bounded and require known case IDs', () => {
   unknown.security.observations[0].id = 'unrecorded-live-case';
   assert.throws(() => validateEvidence(unknown), /unknown category/);
 });
+
+
+test('imported recordings reject excessive timelines before playback', () => {
+  const data = artifact(); data.runs[0].durationMs = 1e100;
+  assert.throws(() => validateEvidence(data), /duration exceeds/);
+});
+test('check identities cannot ambiguously target two assertions in one run', () => {
+  const data = artifact(); data.runs[0].checks.push({...data.runs[0].checks[0]});
+  assert.throws(() => validateEvidence(data), /duplicate check ID/);
+});
+test('security observations cannot overwrite a known case identity', () => {
+  const data = artifact(); data.security.observations[1].id = data.security.observations[0].id;
+  assert.throws(() => validateEvidence(data), /duplicate security observation ID/);
+});

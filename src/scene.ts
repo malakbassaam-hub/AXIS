@@ -17,7 +17,7 @@ export function createObservatory(host:HTMLElement,onSelect:(run:Run,event:numbe
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x090f20,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute('role','img');
+  const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute('role','group');canvas.setAttribute('aria-roledescription','Interactive evidence network');
   canvas.setAttribute('aria-label',document.documentElement.lang==='ar'
     ?'شبكة أدلة ثلاثية الأبعاد. اختر حدثًا أو استخدم قائمة الأحداث. الأسهم للكاميرا وHome لإعادتها.'
     :'Three-dimensional evidence network. Select a node or use the event picker. Arrows rotate; Home resets.');

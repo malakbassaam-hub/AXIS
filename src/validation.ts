@@ -2,6 +2,7 @@
 import type { Evidence } from './types.ts';
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_DURATION_MS = 24 * 60 * 60 * 1_000; // One-day ceiling for a single imported recording.
 const fail = (message: string): never => { throw new Error(`Invalid evidence: ${message}`); };
 const record = (value: unknown): Record<string, unknown> => {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) fail('expected an object');
@@ -64,6 +65,7 @@ export function validateEvidence(value: unknown): Evidence {
     oneOf(run.variant, ['baseline', 'anthropic-missing-usage', 'responses-usage-details', 'anthropic-cache-accounting']);
     oneOf(run.status, ['pass', 'fail', 'error']);
     number(run.durationMs);
+    if (run.durationMs > MAX_DURATION_MS) fail('run duration exceeds one day');
     let previous = 0;
     list(run.events, 5_000).forEach((entry) => {
       const event = record(entry); number(event.t); text(event.type, 200);
@@ -72,8 +74,11 @@ export function validateEvidence(value: unknown): Evidence {
       totalEvents += 1;
     });
     if (previous > (run.durationMs as number) + 1) fail('event extends beyond run duration');
+    const checkIds = new Set<string>();
     list(run.checks, 100).forEach((entry) => {
       const check = record(entry); text(check.id, 200); text(check.detail, 10_000);
+      if (checkIds.has(check.id)) fail('duplicate check ID');
+      checkIds.add(check.id);
       oneOf(check.status, ['pass', 'fail', 'error']);
     });
     if (run.error !== undefined) {
@@ -98,9 +103,12 @@ export function validateEvidence(value: unknown): Evidence {
     if (security.observationMethod !== undefined) text(security.observationMethod, 10_000);
     if (security.observedAt !== undefined) text(security.observedAt, 100);
     if (security.observations !== undefined) {
+      const observationIds = new Set<unknown>();
       list(security.observations, 3).forEach((item) => {
         const observation = record(item);
         oneOf(observation.id, ['deny-trust', 'approve-ask', 'stop-pending']);
+        if (observationIds.has(observation.id)) fail('duplicate security observation ID');
+        observationIds.add(observation.id);
         text(observation.test, 1_000); number(observation.providerRequests);
         if (!Number.isInteger(observation.providerRequests)) fail('provider request count is not an integer');
         list(observation.mcpMethods, 100).forEach((method) => text(method, 100));

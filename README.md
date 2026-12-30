@@ -73,9 +73,9 @@ Execution belongs to the offline harness; investigation belongs to the browser. 
 | Fresh release check | Actual result |
 |---|---|
 | Locked clean install / TypeScript / production build |PASS |
-| Unit / graph / importer / English-profile cases |24/24 pass |
-| Chromium interaction cases |24/24 pass; no skips/flaky cases |
-| Microsoft Edge interaction cases |24/24 pass; no skips/flaky cases |
+| Unit / graph / importer / English-profile cases |27/27 pass |
+| Chromium interaction cases |26/26 pass; no skips/flaky cases |
+| Microsoft Edge interaction cases |26/26 pass; no skips/flaky cases |
 | Offline SDK/adapter cells |256;64 baseline passes; three variants each expose8 expected detections |
 | Semantic repetitions |20 repeats of64 baseline cells agree |
 | Local MCP integration observations |3/3 pass, matching bundled observations |
@@ -103,3 +103,5 @@ Future work: expand genuinely missing SDK boundary cases after overlap review; i
 Created and directed by **Malak Abdulghani**. AI-assisted implementation and release verification: **GPT-6 (Codex)**. Existing adapters, SDKs, controls and tests retain their original authorship; no affiliation or endorsement is implied.
 
 Apache-2.0: [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md). Local fonts include their OFL notices. The original AXIS logo, approved project thumbnail and original cinematic identity remain project assets. [Security reporting](SECURITY.md).
+
+Deployment uses verified static artifacts, with public source maps retained for transparent debugging. No credentials are required. The Netlify Free-plan badge emits isolated frame CSP diagnostics; AXIS keeps its strict policy and separately checks application errors. [Deployment details](docs/DEPLOYMENT.md).

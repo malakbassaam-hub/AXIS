@@ -155,6 +155,12 @@ async function ensureScene(): Promise<void> {
     const { createObservatory } = await import('./scene.ts');
     if (!host.isConnected) return;
     scene = createObservatory(host, selectEvent, reducedMotion.matches, clearNetworkSelection);
+    host.querySelector('canvas')?.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      sceneUnavailable = true; view = '2d';
+      scene?.dispose(); scene = undefined;
+      message(copy(locale).webglFallback); setView();
+    }, {once:true});
     scene.setRuns(activeRuns());
     scene.setProgress(progress);
     const run = activeRun();
@@ -335,7 +341,7 @@ function mount(): void {
   });
   element('view-3d').addEventListener('click', () => { view = '3d'; setView(); });
   element('view-2d').addEventListener('click', () => { view = '2d'; setView(); });
-  element('locale-toggle').addEventListener('click', () => { locale = locale === 'en' ? 'ar' : 'en'; mount(); });
+  element('locale-toggle').addEventListener('click', () => { locale = locale === 'en' ? 'ar' : 'en'; mount(); element('locale-toggle').focus(); });
   element('matrix-filter').addEventListener('change', (event) => {
     matrixFilter = (event.target as HTMLSelectElement).value; renderMatrix();
   });

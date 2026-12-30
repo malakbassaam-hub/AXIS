@@ -1,11 +1,24 @@
 import {test,expect} from '@playwright/test';
-test('opening retains its eleven layer values without CSP violations or console errors',async({page})=>{
- const errors:string[]=[];page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+test('opening preserves eleven layers without application CSP or console errors',async({page},testInfo)=>{
+ const errors:{message:string;url:string}[]=[];
+ page.on('console',m=>{if(m.type()==='error')errors.push({message:m.text(),url:m.location().url});});
  await page.addInitScript(()=>{(window as unknown as {axisCsp:string[]}).axisCsp=[];addEventListener('securitypolicyviolation',e=>(window as unknown as {axisCsp:string[]}).axisCsp.push(e.violatedDirective));});
  await page.goto('/');await expect(page.locator('.revelation-fiber')).toHaveCount(11);
  expect(await page.locator('.revelation-fiber').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue('--layer').trim()))).toEqual(Array.from({length:11},(_,i)=>String(i)));
  await page.waitForTimeout(900);expect(await page.evaluate(()=>(window as unknown as {axisCsp:string[]}).axisCsp)).toEqual([]);
- await page.locator('.opening-skip').click();expect(errors).toEqual([]);
+ await page.locator('.opening-skip').click();
+ // Netlify's documented Free-plan badge is an isolated srcdoc frame. Keep the
+ // application CSP strict; classify only these verified, hash-specific host messages.
+ const netlify=new URL(page.url()).hostname.endsWith('.netlify.app');
+ const hud=netlify&&await page.locator('script[src*="/.netlify/scripts/hud"]').count()===1
+   &&await page.locator('iframe[srcdoc*="Powered by Netlify"]').count()===1;
+ const hostDiagnostic=(e:{message:string;url:string})=>hud&&e.url==='about:srcdoc'
+   &&e.message.includes('The action has been blocked.')
+   &&((e.message.startsWith('Applying inline style violates')&&e.message.includes("sha256-2Twp6LeClqkHeIBfgw6RdebHDXxgEbvMGLOxPEsAjbs="))
+     ||(e.message.startsWith('Executing inline script violates')&&e.message.includes("sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=")));
+ const platform=errors.filter(hostDiagnostic);
+ if(platform.length)await testInfo.attach('known-host-badge-diagnostics',{body:JSON.stringify(platform,null,2),contentType:'application/json'});
+ expect(errors.filter(e=>!hostDiagnostic(e))).toEqual([]);
 });
 async function open(page:import('@playwright/test').Page){await page.goto('/');await page.keyboard.press('Escape');await expect(page.locator('#scene canvas')).toBeVisible();}
 test('living layers animate immediately and freeze independently from recorded time',async({page})=>{
@@ -57,4 +70,23 @@ test('top navigation opens its named space and reduced motion has no automatic l
  await page.locator('.top-nav a[href="#workspace"]').click();await expect(page.locator('#observatory')).toBeVisible();
  await page.locator('#view-3d').click();const c=page.locator('#scene canvas');await expect(c).toBeVisible();
  await expect(c).toHaveAttribute('data-ambient','false');await expect(c).toHaveAttribute('data-active-pulses','0');
+});
+
+
+test('keyboard language switching retains focus after rebuilding the interface',async({page})=>{
+ await open(page);await page.locator('#locale-toggle').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('html')).toHaveAttribute('lang','ar');await expect(page.locator('#locale-toggle')).toBeFocused();
+ await page.keyboard.press('Enter');await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await expect(page.locator('#locale-toggle')).toBeFocused();
+});
+test('mid-session WebGL context loss retains the complete investigation surface',async({page})=>{
+ await open(page);
+ await page.locator('#scene canvas').evaluate(canvas=>{
+   const gl=(canvas as HTMLCanvasElement).getContext('webgl2');
+   const lose=gl?.getExtension('WEBGL_lose_context');if(!lose)throw Error('Context-loss test extension unavailable');
+   lose.loseContext();
+ });
+ await expect(page.locator('#table-view')).toBeVisible();await expect(page.locator('#view-3d')).toBeDisabled();
+ await page.locator('#cache-experiment').click();await expect(page.locator('#inspector-selection')).toContainText('anthropic-cache-accounting');
+ await page.locator('#locale-toggle').click();await expect(page.locator('#table-view')).toBeVisible();
 });

@@ -1,3 +1,6 @@
+// AXIS adapted regression excerpt, modified for the controlled cached-input coverage demonstration.
+// Includes AI Connect test patterns. Copyright 2026 TensorPass.
+// Licensed under the Apache License, Version 2.0; see LICENSE and NOTICE in the public repository.
 // Cached input is counted separately by the Anthropic SDK, through a wallet or an actual web-session parser,
 // streamed or whole. Provider HTTP responses and wallet answers are synthetic; no live account is called.
 
