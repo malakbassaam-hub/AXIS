@@ -1,0 +1,18 @@
+/* Scene-only framing and camera controls; the event inspector and accessible alternative remain intact. */
+#observatory:has(.scene canvas) .stage-body{height:480px;background:radial-gradient(ellipse at 50% 54%,#193f4f30,transparent 65%)}
+.scene canvas{touch-action:pan-y;cursor:grab}.scene canvas:active{cursor:grabbing}
+.scene-label-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.scene-lane-caption{position:absolute;transform:translate(-50%,-100%);font:9px/1.6 var(--mono);letter-spacing:1px;white-space:nowrap;color:#a2d5df;text-shadow:0 2px 9px #081320;background:#0b1727d9;border:1px solid #487b8b66;padding:4px 8px;border-radius:3px}
+.scene-failure{position:absolute;transform:translate(-50%,9px);pointer-events:auto;max-width:190px;border:1px solid #f2b441aa;background:#32271de8;box-shadow:0 0 25px #f2b44120;color:#ffd389;font:11px/1.5 var(--mono);padding:7px 12px;white-space:nowrap;z-index:3}
+.scene-event-legend{position:absolute;inset-inline:24px;top:14px;color:#8bb5c5;font:8px/1.8 var(--mono);letter-spacing:.3px;pointer-events:none;z-index:2;text-align:center}
+.scene-toolbar{position:absolute;bottom:15px;inset-inline-end:20px;display:flex;gap:4px;border:1px solid #36556a;padding:4px;background:#0a1627e8;border-radius:5px;z-index:3;direction:ltr}
+.scene-toolbar button{min-width:31px;height:31px;border:1px solid transparent;background:transparent;color:#9cc6d4;font:18px/1 var(--mono);padding:3px;border-radius:3px}
+.scene-toolbar button:hover{color:#d7faff;border-color:#5bd6e680;background:#24495d}
+.scene-event-picker{position:absolute;bottom:17px;inset-inline-start:24px;width:min(310px,42%);z-index:3}
+.scene-event-picker select{width:100%;border:1px solid #36556a;background:#0a1627eb;color:#b1d1de;font:9px/1.8 var(--mono);padding:10px 8px;min-height:38px;text-overflow:ellipsis;direction:ltr}
+#observatory:has(.scene canvas) .coordinate-start{top:46px}#observatory:has(.scene canvas) .coordinate-end{bottom:64px}
+@media(min-width:901px){.investigation-grid:has(.scene canvas) .inspector .payload{height:280px}.investigation-grid:has(.scene canvas) .inspector .event-list{height:160px}}
+@media(min-width:1550px){#observatory:has(.scene canvas) .stage-body{height:520px}.investigation-grid:has(.scene canvas) .inspector .payload{height:320px}}
+@media(max-width:1100px){#observatory:has(.scene canvas) .stage-body{height:440px}.scene-toolbar{bottom:14px;inset-inline-end:14px}.scene-event-picker{inset-inline-start:15px;width:40%}.scene-lane-caption{font-size:8px;letter-spacing:.3px;padding:3px 5px}.scene-event-legend{inset-inline:15px;font-size:8px}}
+@media(max-width:900px){#observatory:has(.scene canvas) .stage-body{height:460px}.scene-event-picker{width:45%}.scene-lane-caption{font-size:9px}}
+@media(max-width:620px){#observatory:has(.scene canvas) .stage-body{height:410px}.scene-event-legend{font-size:9px;line-height:1.8;inset-inline:13px;top:12px;letter-spacing:0}.scene-lane-caption{font-size:8px;letter-spacing:0;padding:3px 4px}.scene-toolbar{bottom:13px;inset-inline:13px;justify-content:center;gap:7px}.scene-toolbar button{height:34px;min-width:34px}.scene-event-picker{bottom:64px;inset-inline:13px;width:auto}.scene-event-picker select{font-size:10px;min-height:36px;padding:8px}.scene-failure{font-size:10px;padding:7px 10px;max-width:140px;overflow:hidden;text-overflow:ellipsis}#observatory:has(.scene canvas) .coordinate-start{top:64px}#observatory:has(.scene canvas) .coordinate-end{bottom:109px}}

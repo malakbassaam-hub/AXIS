@@ -1,0 +1,31 @@
+{
+  "name": "axis-protocol-integrity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AXIS \u2014 AI & Protocol Integrity. An offline investigation bench for recorded AI Connect evidence.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4617 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4617 --strictPort",
+    "test:browser": "playwright test",
+    "test:validation": "node --test verification/validation.test.mjs verification/continuum.test.mjs verification/nexus.test.mjs verification/english.test.mjs verification/livingNexus.test.mjs",
+    "test": "npm run test:validation"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "@types/three": "0.188.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  },
+  "author": "Malak Abdulghani",
+  "license": "Apache-2.0"
+}

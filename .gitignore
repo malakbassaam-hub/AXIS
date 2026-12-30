@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+.netlify/
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.pfx
+*.p12
+*.log

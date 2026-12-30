@@ -1,0 +1,30 @@
+[
+  {
+    "family": "Space Grotesk",
+    "source": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap",
+    "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
+    "subset": "latin",
+    "files": 3
+  },
+  {
+    "family": "Inter",
+    "source": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+    "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+    "subset": "latin",
+    "files": 3
+  },
+  {
+    "family": "JetBrains Mono",
+    "source": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap",
+    "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt",
+    "subset": "latin",
+    "files": 3
+  },
+  {
+    "family": "IBM Plex Sans Arabic",
+    "source": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap",
+    "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/OFL.txt",
+    "subset": "arabic",
+    "files": 3
+  }
+]

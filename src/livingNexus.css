@@ -1,0 +1,12 @@
+/* Focused 2.2 spacing refinement. Approved palette, typography and opening remain untouched. */
+@media(min-width:901px){
+ .masthead{min-height:57px;padding-block:8px}.brand>svg{width:35px;height:35px}.hero{padding:10px 0 8px;gap:16px}.hero h1{font-size:28px;margin-top:3px}.hero-intro{margin-inline-start:15px}.hero-signature p{font-size:14px}
+ .experience-nav{margin-bottom:9px}.experience-nav button{min-height:36px;padding-block:7px}.selection-strip{margin-bottom:10px}.selection-strip label{padding:6px 12px}
+ .section-top{padding:12px 17px 0}.stage-help{margin:6px 17px 9px;max-width:none}.investigation-grid{gap:13px;grid-template-columns:minmax(0,1fr) 320px}
+ body #observatory.observatory:has(.scene canvas) .stage-body,body #observatory.observatory .stage-body{height:clamp(350px,calc(100svh - 370px),680px)}.observatory>.lane-labels{padding:8px 17px 0}.lane-label{min-height:32px;padding-block:5px}
+ .investigation-actions{padding:7px 17px 9px}.transport{padding:9px 17px}.run-strip{padding:7px 17px}
+}
+@media(min-width:1600px){.investigation-grid{grid-template-columns:minmax(0,1fr) 355px}}
+/* Geometry guides remain faint and non-semantic; only evidence paths receive animated illumination. */
+/* Fixed SVG fallback layers: same values, external stylesheet, unchanged restrictive CSP. */
+.revelation-fiber[data-layer="0"]{--layer:0}.revelation-fiber[data-layer="1"]{--layer:1}.revelation-fiber[data-layer="2"]{--layer:2}.revelation-fiber[data-layer="3"]{--layer:3}.revelation-fiber[data-layer="4"]{--layer:4}.revelation-fiber[data-layer="5"]{--layer:5}.revelation-fiber[data-layer="6"]{--layer:6}.revelation-fiber[data-layer="7"]{--layer:7}.revelation-fiber[data-layer="8"]{--layer:8}.revelation-fiber[data-layer="9"]{--layer:9}.revelation-fiber[data-layer="10"]{--layer:10}
