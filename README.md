@@ -100,7 +100,7 @@ Future work: expand genuinely missing SDK boundary cases after overlap review; i
 
 ## Authorship and licences
 
-Created and directed by **Malak Abdulghani**. AI-assisted implementation and release verification: **GPT-6 (Codex)**. Existing adapters, SDKs, controls and tests retain their original authorship; no affiliation or endorsement is implied.
+Created and directed by **Malak Abdulghani**. AI-assisted implementation and release verification: **GPT-6 (Codex)**. Planning/review also involved **Claude Sonnet** and **GPT-6.2 (ChatGPT)**; independent review used **DeepSeek V4.1 Flash 1214 Free (OpenCode)**. [Assistance disclosure](docs/AI_ASSISTANCE.md). Existing adapters, SDKs, controls and tests retain their original authorship; no affiliation or endorsement is implied.
 
 Apache-2.0: [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md). Local fonts include their OFL notices. The original AXIS logo, approved project thumbnail and original cinematic identity remain project assets. [Security reporting](SECURITY.md).
 
